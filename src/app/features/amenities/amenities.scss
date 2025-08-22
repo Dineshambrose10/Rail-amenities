@@ -1,0 +1,47 @@
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+  margin-bottom: 1rem;
+
+  header { margin-bottom: .5rem; }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 160px 1fr auto;
+  gap: .75rem;
+  align-items: center;
+  margin: .5rem 0;
+
+  label { font-weight: 600; }
+  select, input { padding: .5rem .6rem; border: 1px solid #ddd; border-radius: 8px; }
+  .hint { font-size: .875rem; color: #666; }
+}
+
+.platforms {
+  display: flex; flex-wrap: wrap; gap: .75rem;
+  label {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .35rem .6rem; border: 1px solid #ddd; border-radius: 999px;
+  }
+}
+
+.table-wrapper { overflow: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  th, td { border-bottom: 1px solid #eee; padding: .6rem; text-align: left; }
+  thead th { background: #f8f9fb; position: sticky; top: 0; }
+  input { width: 100%; }
+}
+
+.actions {
+  margin-top: .75rem; display: flex; align-items: center; gap: .75rem;
+  button {
+    padding: .6rem 1rem; border: none; border-radius: 10px; cursor: pointer;
+    background: #0a7cff; color: white; font-weight: 600;
+  }
+  .msg { color: #0a7c33; font-weight: 600; }
+}

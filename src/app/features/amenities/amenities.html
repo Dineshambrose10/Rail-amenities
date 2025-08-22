@@ -1,0 +1,87 @@
+<section class="card">
+  <header>
+    <h2>Data Source</h2>
+    <p>Fetch sections, stations, and platforms from remote API.</p>
+  </header>
+
+  <!-- Section -->
+  <div class="row">
+    <label for="section">Section</label>
+    <select
+      id="section"
+      #sectionSel
+      [disabled]="loadingSections() || !sections().length"
+      (change)="onSelectSection(sectionSel.value)">
+      <option value="">-- Select Section --</option>
+      <option *ngFor="let s of sections()" [value]="s.code">
+        {{ s.name }}
+      </option>
+    </select>
+    <span class="hint" *ngIf="loadingSections()">Loading sections…</span>
+  </div>
+
+  <!-- Station -->
+  <div class="row">
+    <label for="station">Station</label>
+    <select
+      id="station"
+      #stationSel
+      [disabled]="!sections().length || loadingStations() || !stations().length"
+      (change)="onSelectStation(stationSel.value)">
+      <option value="">-- Select Station --</option>
+      <option *ngFor="let st of stations()" [value]="st.code">
+        {{ st.name }}
+      </option>
+    </select>
+    <span class="hint" *ngIf="loadingStations()">Loading stations…</span>
+  </div>
+
+  <!-- Platforms -->
+  <div class="row" *ngIf="platforms().length">
+    <label>Platforms</label>
+    <div class="platforms">
+      <label *ngFor="let p of platforms()">
+        <input
+          type="checkbox"
+          [checked]="checkedPlatformIds().has(p.id)"
+          (change)="togglePlatformChecked(p, $any($event.target).checked)" />
+        <span>{{ p.name || ('PF-' + p.number) }}</span>
+      </label>
+    </div>
+    <span class="hint" *ngIf="loadingPlatforms()">Loading platforms…</span>
+  </div>
+</section>
+
+<!-- Dynamic amenities table -->
+<section class="card" *ngIf="platformAmenitiesFA.length > 0">
+  <header><h2>Enter Amenities (CCI)</h2></header>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>TIB</th>
+          <th>CIB</th>
+          <th>WVM</th>
+          <th>Area</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let fg of platformAmenitiesFA.controls; let i = index" [formGroup]="fg">
+          <td><input formControlName="platformLabel" [disabled]="true" /></td>
+          <td><input formControlName="TIB" placeholder="Yes/No or details" /></td>
+          <td><input formControlName="CIB" placeholder="Yes/No or details" /></td>
+          <td><input formControlName="WVM" placeholder="Yes/No or details" /></td>
+          <td><input type="number" formControlName="area" placeholder="sq.m" /></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="actions">
+    <button (click)="submit()" [disabled]="submitting()">Submit</button>
+    <span class="hint" *ngIf="submitting()">Saving…</span>
+    <span class="msg" *ngIf="submitMessage()">{{ submitMessage() }}</span>
+  </div>
+</section>
